@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منيو مطعم دكا مسالا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffb400;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      font-family: 'Cairo', sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg), #07101a);color:#e6eef8;min-height:100vh}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    header{display:flex;gap:18px;align-items:center}
+    .logo svg{width:64px;height:64px}
+    h1{margin:0;font-size:1.6rem}
+    .tag{color:var(--muted);font-size:0.95rem}
+
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+    .desc{background:var(--glass);padding:12px;border-radius:12px;color:var(--muted);max-width:70%}
+    .contacts{display:flex;gap:8px;align-items:center}
+    .pill{background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:999px;font-weight:600}
+
+    nav{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    nav button{background:transparent;border:1px solid rgba(255,255,255,0.1);padding:8px 14px;border-radius:8px;color:var(--muted);cursor:pointer;transition:0.3s}
+    nav button:hover, nav button.active{border-color:var(--accent);color:var(--accent)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:22px}
+    .section{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:14px;padding:14px}
+    .section h2{margin:0 0 12px 0;color:var(--accent)}
+    .item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px dashed rgba(255,255,255,0.05)}
+    .item:first-of-type{border-top:0}
+    .item img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+    .item-content{flex:1}
+    .item .name{font-weight:600}
+    .price{font-weight:700;min-width:72px;text-align:left;align-self:center}
+    .add-btn{background:var(--accent);border:none;color:#000;padding:6px 10px;border-radius:6px;cursor:pointer;font-weight:600;transition:0.2s}
+    .add-btn:hover{opacity:0.9}
+
+    /* السلة */
+    .cart{
+      position:fixed;
+      bottom:20px;left:20px;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px;
+      padding:12px 16px;
+      max-width:300px;
+      box-shadow:0 0 10px rgba(0,0,0,0.3);
+      z-index:999;
+    }
+    .cart h3{margin:0 0 8px 0;color:var(--accent);font-size:1.1rem}
+    .cart-items{max-height:180px;overflow-y:auto;font-size:0.9rem;margin-bottom:8px}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.05);padding:4px 0}
+    .cart-item-controls{display:flex;align-items:center;gap:4px}
+    .ctrl-btn{background:var(--accent);border:none;color:#000;border-radius:4px;cursor:pointer;width:22px;height:22px;font-weight:700;line-height:1}
+    .delete-btn{background:#ff4d4d;color:#fff;border:none;border-radius:4px;width:22px;height:22px;cursor:pointer;font-weight:700}
+    .cart-total{font-weight:700;margin-top:8px;text-align:center}
+    .cart button.checkout{background:var(--accent);border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;margin-top:6px;width:100%}
+
+    footer{margin-top:28px;padding:14px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    @media (max-width:600px){
+      .cart{left:10px;right:10px;max-width:unset}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffb400"/><stop offset="1" stop-color="#ff6b00"/></linearGradient></defs>
+          <circle cx="32" cy="32" r="30" fill="#08121a" stroke="url(#g)" stroke-width="2"/>
+          <path d="M20 34c4-6 12-10 18-8 6 2 8 8 4 14s-18 10-24 4 2-8 2-10z" fill="url(#g)"/>
+        </svg>
+      </div>
+      <div>
+        <h1>مطعم دكا مسالا</h1>
+        <div class="tag">نكهات أصيلة — توابل طازجة — توصيل سريع</div>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <p class="desc">استمتع بأشهى الأطباق الهندية والباكستانية المحضّرة ببهارات أصلية وطرق طهي منزلية.</p>
+      <div class="contacts">
+        <div class="pill">📍 نجران حي الفهد</div>
+        <div class="pill">📞 0552338390</div>
+      </div>
+    </div>
+
+    <nav>
+      <button onclick="scrollToSection('chicken')">الدجاج</button>
+      <button onclick="scrollToSection('grilled')">المشويات</button>
+      <button onclick="scrollToSection('seafood')">المأكولات البحرية</button>
+      <button onclick="scrollToSection('soups')">الشوربات</button>
+      <button onclick="scrollToSection('pasta')">المكرونات</button>
+      <button onclick="scrollToSection('rice')">الأرز</button>
+      <button onclick="scrollToSection('salads')">السلطات</button>
+      <button onclick="scrollToSection('snacks')">المقبلات</button>
+      <button onclick="scrollToSection('drinks')">المشروبات</button>
+    </nav>
+
+    <main class="menu-grid">
+      <!-- الدجاج -->
+      <section id="chicken" class="section">
+        <h2>أطباق الدجاج</h2>
+        <script>
+          const chicken = [
+            ['دجاج زبدة',0],['دجاج داري',65],['دجاج داري مرق',65],['تكا مسالا',0],
+            ['كاري مسالا',0],['صاج زبدة باكستاني',0],['مسحب دجاج باكستاني',0],
+            ['مقلقل دجاج باكستاني',0],['منشوري دجاج',0],['تشيلي شكن',0],
+            ['دجاج مقلاي',0],['دجاج برياني',0],['دجاج لولي بوب',0],['كلاي تشيكن',0],
+            ['مد ستيك',0]
+          ];
+        </script>
+        <div id="chickenItems"></div>
+      </section>
+
+      <!-- المشويات -->
+      <section id="grilled" class="section">
+        <h2>المشويات</h2>
+        <script>
+          const grilled = [
+            ['تكا مشوي',0],['مشويات تكا',0],['دجاج تندوري',0],['اوصال دجاج',0],
+            ['كباب دجاج',0],['سندوتش تكا مشوي',0],['سندوتش كباب دجاج',0],['سندوتش اوصال دجاج',0],
+            ['تشيكن برجر',0]
+          ];
+        </script>
+        <div id="grilledItems"></div>
+      </section>
+
+      <!-- المأكولات البحرية -->
+      <section id="seafood" class="section">
+        <h2>المأكولات البحرية</h2>
+        <script>
+          const seafood = [
+            ['سمك تشيلي',0],['ابلو سمك',0],['ربيان مسالا',0],['ربيان منشوليا',0],
+            ['ربيان تشيلي',0],['ربيان مقللي',0],['ربيان تمبورا',0],
+            ['سمك برياني',0],['سمك مشوي',0]
+          ];
+        </script>
+        <div id="seafoodItems"></div>
+      </section>
+
+      <!-- الشوربات -->
+      <section id="soups" class="section">
+        <h2>الشوربات</h2>
+        <script>
+          const soups = [
+            ['شربة خضار',0],['شربة دجاج',0],['شربة ربيان',0]
+          ];
+        </script>
+        <div id="soupsItems"></div>
+      </section>
+
+      <!-- المكرونات -->
+      <section id="pasta" class="section">
+        <h2>المكرونات</h2>
+        <script>
+          const pasta = [
+            ['مكرونة ربيان',0],['مكرونة دجاج',0],['مكرونة خضار',0]
+          ];
+        </script>
+        <div id="pastaItems"></div>
+      </section>
+
+      <!-- الأرز -->
+      <section id="rice" class="section">
+        <h2>الأرز</h2>
+        <script>
+          const rice = [
+            ['رز ابيض',0],['رز بشاور',0],['رز برياني',0],['زربيان برياني',0]
+          ];
+        </script>
+        <div id="riceItems"></div>
+      </section>
+
+      <!-- السلطات -->
+      <section id="salads" class="section">
+        <h2>السلطات</h2>
+        <script>
+          const salads = [
+            ['سلطة زبادي',0]
+          ];
+        </script>
+        <div id="saladsItems"></div>
+      </section>
+
+      <!-- المقبلات -->
+      <section id="snacks" class="section">
+        <h2>المقبلات</h2>
+        <script>
+          const snacks = [
+            ['سمبوسة جبن',0],['سمبوسة دجاج',0],['فرايز تكا دجاج',0],['بطاطس مقلي',0]
+          ];
+        </script>
+        <div id="snacksItems"></div>
+      </section>
+
+      <!-- المشروبات -->
+      <section id="drinks" class="section">
+        <h2>المشروبات</h2>
+        <script>
+          const drinks = [
+            ['بيبسي',3],['سفن اب',3],['مرند برتقال',3],['حمضيات',3],['كولا',3],['لبن',0]
+          ];
+        </script>
+        <div id="drinksItems"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="cart" id="cart">
+    <h3>🛒 السلة</h3>
+    <div class="cart-items" id="cartItems">السلة فارغة</div>
+    <div class="cart-total" id="cartTotal">الإجمالي: 0 ر.س</div>
+    <button class="checkout" onclick="checkout()">إتمام الطلب</button>
+  </div>
+
+  <footer>
+    تصميم وتنفيذ VIPK63 © 2025
+  </footer>
+
+  <script>
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+    let cart = [];
+
+    function addToCart(name, price){
+      const item = cart.find(i => i.name === name);
+      if(item){ item.qty++; }
+      else{ cart.push({name, price, qty:1}); }
+      renderCart();
+    }
+
+    function changeQty(name, delta){
+      const item = cart.find(i => i.name === name);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0){ cart = cart.filter(i => i.name !== name); }
+      renderCart();
+    }
+
+    function deleteItem(name){
+      cart = cart.filter(i => i.name !== name);
+      renderCart();
+    }
+
+    function renderCart(){
+      const itemsDiv = document.getElementById('cartItems');
+      if(cart.length === 0){ itemsDiv.innerHTML = 'السلة فارغة'; }
+      else{
+        itemsDiv.innerHTML = cart.map(i=>`
+          <div class="cart-item">
+            <span>${i.name}</span>
+            <div class="cart-item-controls">
+              <button class="ctrl-btn" onclick="changeQty('${i.name}',1)">+</button>
+              <span>${i.qty}</span>
+              <button class="ctrl-btn" onclick="changeQty('${i.name}',-1)">-</button>
+              <button class="delete-btn" onclick="deleteItem('${i.name}')">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const total = cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+      document.getElementById('cartTotal').textContent = `الإجمالي: ${total} ر.س`;
+    }
+
+    function checkout(){
+      if(cart.length===0){alert('السلة فارغة');return;}
+      let msg = cart.map(i=>`${i.name} × ${i.qty}`).join('\n');
+      msg += `\nالإجمالي: ${cart.reduce((s,i)=>s+i.price*i.qty,0)} ر.س`;
+      window.open(`https://wa.me/966552338390?text=${encodeURIComponent(msg)}`);
+    }
+
+    // دالة لإضافة العناصر لكل قسم
+    function renderMenu(sectionId, items){
+      const container = document.getElementById(sectionId+'Items');
+      container.innerHTML = items.map(i=>`
+        <div class="item">
+          <img src="https://via.placeholder.com/80x80">
+          <div class="item-content"><div class="name">${i[0]}</div></div>
+          <div class="price">${i[1]} ر.س</div>
+          <button class="add-btn" onclick="addToCart('${i[0]}', ${i[1]})">+</button>
+        </div>
+      `).join('');
+    }
+
+    // تفعيل لكل الأقسام
+    renderMenu('chicken', chicken);
+    renderMenu('grilled', grilled);
+    renderMenu('seafood', seafood);
+    renderMenu('soups', soups);
+    renderMenu('pasta', pasta);
+    renderMenu('rice', rice);
+    renderMenu('salads', salads);
+    renderMenu('snacks', snacks);
+    renderMenu('drinks', drinks);
+  </script>
+</body>
+</html>
